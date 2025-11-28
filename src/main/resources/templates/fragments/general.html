@@ -1,0 +1,145 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="headerfiles">
+    <meta charset="UTF-8" />
+    <link th:href="@{/css/styles.css}" rel="stylesheet">
+</head>
+<body>
+<div th:fragment="header" class="navbar">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">Main</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/groups">Groups</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/students">Students</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</div>
+<div th:fragment="confirm">
+    <!-- confirm dialog -->
+    <div class="modal fade" id="myconfirm" tabindex="-1" aria-labelledby="staticWarningLabel" aria-hidden="true"
+         data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title text-danger fs-4" id="staticWarningLabel">Warning</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Are you sure you want to delete <span id="modal-text" class="modal-text text-danger"></span>?<br/>
+                    If you click Delete, this <i>cannot be undone</i>!
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <a class="btn btn-danger delete-button">Delete</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end confirm -->
+</div>
+<div th:fragment="edit">
+    <!-- Add Group Dialog -->
+    <div class="modal fade" id="add_group" tabindex="-1" aria-labelledby="staticAddLabel" aria-hidden="true"
+         data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="add_group_form" method="post">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-2" id="staticAddLabel">Add Group</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="group_id" name="group_id">
+                        <table>
+                            <tr>
+                                <td><label for="group_name">Group name:</label></td>
+                                <td><input id="group_name" type="text" name="group_name"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="major">Major:</label></td>
+                                <td><input id="major" type="text" name="major"></td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+                        <button id="approve_group" type="submit" class="btn btn-primary add-button">Add</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- End Add Group Dialog -->
+</div>
+<div th:fragment="edit_s">
+<!-- add student dialog -->
+<div class="modal fade" id="add_student" tabindex="-1" aria-labelledby="staticEditLabel" aria-hidden="true"
+     data-bs-backdrop="static" data-bs-keyboard="false">
+    <form id="add_student_form" method="post" action="/students/add">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h1 class="modal-title text-danger fs-4" id="staticEditLabel">Add Student</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" style="text-align: left;">
+                    <input type="hidden" id="student_id" name="student_id">
+                    <table>
+                        <tr>
+                            <td><label for="student_name">Name:</label></td>
+                            <td><input type="text" id="student_name" name="student_name" required></td>
+                        </tr>
+                        <tr>
+                            <td><label for="student_rating">Rating:</label></td>
+                            <td><input type="number" id="student_rating" name="student_rating" step="any" required></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for="student_groups">Academic group:</label>
+                            </td>
+                            <td>
+                                <select class="form-control dept-list" id="student_groups" name="group_id" required>
+                                    <option value="" selected >Choose Group:</option>
+                                    <option th:each="g : ${groups}" th:value="${g.id}" th:text="${g.name}"></option>
+                                </select>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <input type="submit" class="btn btn-success change-button" value="Add"/>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<!-- end add student -->
+</div>
+
+<aside>
+    <div>This is a sidebar</div>
+</aside>
+<div class="another">This is another sidebar</div>
+<footer th:fragment="footer">
+    <a th:href="@{/fragments}">Fragments Index</a> |
+    <a th:href="@{/markup}">Markup inclusion</a> |
+    <a th:href="@{/params}">Fragment params</a> |
+    <a th:href="@{/other}">Other</a>
+</footer>
+</body>
+</html>

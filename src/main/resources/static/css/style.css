@@ -1,0 +1,15 @@
+body {
+    background-color: whitesmoke;
+    margin: 5px;
+}
+
+.navbar {
+    width: 100%;
+    background-color: navy;
+}
+
+.navbar-nav,
+.navbar-brand,
+.container-fluid {
+    background-color: lightgray;
+}

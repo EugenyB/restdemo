@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Groups</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/dist/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.13.1/font/bootstrap-icons.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/general :: header}"></div>
+
+<div class="container">
+    <h1>Groups</h1>
+    <a class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#add_group" data-bs-ident="#add"
+       th:attr="data-bs-link=@{/groups/add}">
+        <i class="bi bi-plus-lg"></i>
+        Add Group</a>
+    <table class="table table-striped table-sm table-hover table-bordered">
+        <thead>
+        <tr>
+            <th class="col-1 text-center">ID</th>
+            <th class="col-7 text-center">Name</th>
+            <th class="col-2 text-center">Major</th>
+            <th class="col-1 text-center">Students</th>
+            <th class="col-1 text-center">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="g : ${groups}">
+            <td class="text-center" th:text="${g.id}"></td>
+            <td th:text="${g.name}"></td>
+            <td class="text-center"th:text="${g.major}"></td>
+            <td class="text-center">
+                <a class="btn-outline-info" th:href="@{/students/group/{groupId}(groupId=${g.id})}">
+                    <i class="bi bi-people"></i>
+                </a>
+            </td>
+            <td class="text-center">
+                <a class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#myconfirm"
+                   th:attr="data-bs-link=@{/groups/delete/{id}(id=${g.id})}, data-bs-text = ${g.name}, data-bs-id = ${g.id}">
+                    <i class="bi bi-trash"></i></a>
+                <a class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#add_group" data-bs-ident="#edit"
+                   th:attr="data-bs-link=@{/groups/edit}, data-bs-id = ${g.id}, data-bs-name = ${g.name}, data-bs-major = ${g.major}">
+                    <i class="bi bi-pencil-square"></i></a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:replace="~{fragments/general :: confirm}"></div>
+<div th:replace="~{fragments/general :: edit}"></div>
+
+<script th:src="@{/js/groups.js}"></script>
+<script th:src="@{/js/confirm.js}"></script>
+
+<script th:src="@{/webjars/bootstrap/5.3.8/dist/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
