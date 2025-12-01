@@ -23,7 +23,6 @@ public class DemoRestController {
         return groupService.createFromDto(group);
     }
 
-
     // Read - Get all groups
     @GetMapping("/groups")
     public ResponseEntity<@NonNull List<GroupDto>> getAllGroups() {
@@ -44,3 +43,9 @@ public class DemoRestController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 }
+
+
+/*
+json
+
+ */
